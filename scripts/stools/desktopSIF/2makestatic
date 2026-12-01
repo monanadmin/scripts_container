@@ -15,11 +15,8 @@ cd ${DIRRUN}
 
 date
 time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
-   export OMPI_MCA_btl=self,tcp,vader
-   export OMPI_MCA_rmaps_base_oversubscribe=1
-   export OMP_NUM_THREADS=1
-   export HYDRA_ALLOW_RUN_AS_ROOT=1
-   mpirun -np \${STATIC_ncores} ./\${executable}
+   export OMP_NUM_THREADS=${STATIC_nthreads}
+   time mpirun --ppn ${STATIC_ncpn} -np ${STATIC_ncores} -bind-to core:${STATIC_nthreads} -map-by core ./\${executable}
 '
 date
 

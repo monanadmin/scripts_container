@@ -1,6 +1,6 @@
-#!/bin/bash
+#!/bin/bash 
 
-cat << EOF0 > ${DIRRUN}/degrib.bash 
+cat << EOF0 > ${DIRRUN}/degrib_${EXP}.bash 
 #!/bin/bash
 
 ulimit -s unlimited
@@ -9,27 +9,36 @@ ulimit -v unlimited
 
 export PMIX_MCA_gds=hash
 
-
 export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${HOME}/local/lib64
 
 cd ${DIRRUN}
+
 . ${SCRIPTS}/setenv.bash
 
 ldd ungrib.exe
 
 rm -f GRIBFILE.* namelist.wps
 
+sed -e "s,#LABELI#,${start_date},g;s,#LABELF#,${final_date},g;s,#LBCINT#,${LBCINT},g;s,#PREFIX#,${EXP},g" \
+       ${DIRRUN}/namelist.wps.TEMPLATE > ${DIRRUN}/namelist.wps
 
-sed -e "s,#LABELI#,${start_date},g;s,#PREFIX#,GFS,g" \
-	${DIRRUN}/namelist.wps.TEMPLATE > ${DIRRUN}/namelist.wps
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
+   [[ ${EXP} == "GFS" ]] && ./link_grib.csh "${DATAIN}/${YYYYMMDDHHi}/gfs.*.grib2"
+   [[ ${EXP} == "ERA" ]] && ./link_grib.csh "${DATAIN}/${YYYYMMDDHHi}/era5.*.grib"
+'
+
+chmod 755 *
+echo ""
+date
+echo "submetendo jobs ungrib"
 
 date
 singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
-   ./link_grib.csh ${DATAIN}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2
    time ungrib.exe
 '
 date
 
+date
 
 grep "Successful completion of program ungrib.exe" ${DIRRUN}/ungrib.log >& /dev/null
 
@@ -46,8 +55,7 @@ fi
 #
    mv ungrib.log ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/ungrib.${start_date}.log
    mv namelist.wps ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/namelist.${start_date}.wps
-   mv GFS\:${start_date:0:13} ${DATAOUT}/${YYYYMMDDHHi}/Pre
-
+   mv ${EXP}* ${DATAOUT}/${YYYYMMDDHHi}/Pre
    rm -fr ${DATAIN}/${YYYYMMDDHHi}
 
 echo "End of degrib Job"

@@ -1,3 +1,8 @@
 #!/bin/bash
 
+echo -e  "${GREEN}==>${NC} Submitting MONAN atmosphere model and waiting for finish before exit... \n"
+echo -e  "${GREEN}==>${NC} Executing model.bash...\n"
+cd ${DIRRUN}
+
 ${DIRRUN}/model.bash
+

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+echo -e  "${GREEN}==>${NC} Executing lbcs.bash...\n"
+cd ${DIRRUN}
+
+${DIRRUN}/lbcs.bash
+

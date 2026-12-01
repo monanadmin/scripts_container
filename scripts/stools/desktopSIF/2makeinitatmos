@@ -15,15 +15,11 @@ ulimit -s unlimited
 cd ${DIRRUN}
 
 
-
 date
-time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
-   export OMPI_MCA_btl=self,tcp,vader
-   export OMPI_MCA_rmaps_base_oversubscribe=1
-   export OMP_NUM_THREADS=1
-   export HYDRA_ALLOW_RUN_AS_ROOT=1
-   mpirun -np \${INITATMOS_ncores} ./\${executable}
-'
+time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
+   export OMP_NUM_THREADS=${INITATMOS_nthreads}
+   time mpirun --ppn ${INITATMOS_ncpn} -np ${INITATMOS_ncores} -bind-to core:${INITATMOS_nthreads} -map-by core ./\${executable}
+"
 date
 
 
@@ -31,5 +27,6 @@ mv ${DIRRUN}/log.init_atmosphere.0000.out ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/log
 mv ${DIRRUN}/namelist.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs
 mv ${DIRRUN}/streams.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs
 mv ${DIRRUN}/x1.${RES}.init.nc ${DATAOUT}/${YYYYMMDDHHi}/Pre
+
 
 EOF0

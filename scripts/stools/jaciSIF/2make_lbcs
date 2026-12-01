@@ -35,7 +35,7 @@ echo "\${CURRENT_HOST}" | sed "s,\..*$,," > \${HOSTFILE}
 date
 time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
    export OMP_NUM_THREADS=${LBCS_nthreads}
-   time mpirun --hostfile \${HOSTFILE} --ppn ${LBCS_ncpn} -np ${LBCS_ncores} -bind-to core:${INITATMOS_nthreads} -map-by core ./\${executable}
+   time mpirun --hostfile \${HOSTFILE} --ppn ${LBCS_ncpn} -np ${LBCS_ncores} -bind-to core:${LBCS_nthreads} -map-by core ./\${executable}
 "
 date
 

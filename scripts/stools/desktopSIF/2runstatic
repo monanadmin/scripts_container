@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo -e  "\n${GREEN}==>${NC} static.bash...\n"
+echo -e  "\n${GREEN}==>${NC} Executing static.bash...\n"
 cd ${DIRRUN}
 
 ${DIRRUN}/static.bash

@@ -36,8 +36,8 @@ date
 beg_secs=\`date +"%s"\`
 
 time singularity --quiet exec --bind ${SCRIPTS}/.. ${SINGULARITY} bash -c "
-   export OMP_NUM_THREADS=${INITATMOS_nthreads}
-   time mpirun --hostfile \${HOSTFILE} --ppn ${MODEL_ncpn} -np ${MODEL_ncores} -bind-to core:${INITATMOS_nthreads} -map-by core ./\${executable}
+   export OMP_NUM_THREADS=${MODEL_nthreads}
+   time mpirun --hostfile \${HOSTFILE} --ppn ${MODEL_ncpn} -np ${MODEL_ncores} -bind-to core:${MODEL_nthreads} -map-by core ./\${executable}
 "
 
 date

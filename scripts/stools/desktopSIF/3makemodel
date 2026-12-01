@@ -12,17 +12,23 @@ ulimit -s unlimited
 . ${SCRIPTS}/setenv.bash
 
 cd ${DIRRUN}
+chmod 775 *
 
 
 date
-time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
-   export OMPI_MCA_btl=self,tcp,vader
-   export OMPI_MCA_rmaps_base_oversubscribe=1
-   export OMP_NUM_THREADS=1
-   export HYDRA_ALLOW_RUN_AS_ROOT=1
-   mpirun -np \${MODEL_ncores} ./\${executable}
-'
+beg_secs=\`date +"%s"\`
+
+time singularity --quiet exec --bind ${SCRIPTS}/.. ${SINGULARITY} bash -c "
+   export OMP_NUM_THREADS=${MODEL_nthreads}
+   time mpirun --ppn ${MODEL_ncpn} -np ${MODEL_ncores} -bind-to core:${MODEL_nthreads} -map-by core ./\${executable}
+"
+
 date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "MONAN time taken by run in seconds is " \$wallsecs
+
 
 #
 # move dataout, clean up and remove files/links

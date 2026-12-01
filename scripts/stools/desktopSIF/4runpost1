@@ -1,3 +1,6 @@
 #!/bin/bash
 
+echo -e "${GREEN}==>${NC} Executing PostAtmos_node.${node}.sh...\n"
+cd ${DIRRUN}
+
 ${DIRRUN}/PostAtmos_node.${node}.sh

@@ -3,8 +3,8 @@
 cat > ${DIRRUN}/PostAtmos_node.${node}.sh <<EOSH
 #!/bin/bash
 
+cd ${DIRRUN}
 . ${SCRIPTS}/setenv.bash
-
 
 # Saving important files to the logs directory:
 cp -f ${EXECS}/CONVMPAS-VERSION.txt ${DATAOUT}/${YYYYMMDDHHi}/Post
