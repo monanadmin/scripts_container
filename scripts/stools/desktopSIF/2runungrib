@@ -3,5 +3,5 @@
 echo -e  "\n${GREEN}==>${NC} Executing degrib_${EXP}.bash...\n"
 cd ${DIRRUN}
 
-${DIRRUN}/degrib.bash
+${DIRRUN}/degrib_${EXP}.bash
 
