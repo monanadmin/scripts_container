@@ -1,5 +1,10 @@
 #!/bin/bash
 
+JOBID=$(date +"%Y%m%d%H%M%S")
+
+exec  > ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/lbcs.o.${JOBID} \
+     2> ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/lbcs.e.${JOBID}
+
 echo -e  "${GREEN}==>${NC} Executing lbcs.bash...\n"
 cd ${DIRRUN}
 

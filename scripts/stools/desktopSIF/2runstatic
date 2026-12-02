@@ -1,5 +1,10 @@
 #!/bin/bash
 
+JOBID=$(date +"%Y%m%d%H%M%S")
+
+exec  > ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/static.bash.o.${JOBID} \
+     2> ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/static.bash.e.${JOBID}
+
 echo -e  "\n${GREEN}==>${NC} Executing static.bash...\n"
 cd ${DIRRUN}
 

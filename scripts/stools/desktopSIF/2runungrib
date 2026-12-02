@@ -1,5 +1,10 @@
 #!/bin/bash
 
+JOBID=$(date +"%Y%m%d%H%M%S")
+
+exec  > ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/degrib_${EXP}.o.${JOBID} \
+     2> ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/degrib_${EXP}.e.${JOBID}
+
 echo -e  "\n${GREEN}==>${NC} Executing degrib_${EXP}.bash...\n"
 cd ${DIRRUN}
 

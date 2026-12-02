@@ -1,5 +1,10 @@
 #!/bin/bash
 
+JOBID=$(date +"%Y%m%d%H%M%S")
+
+exec  > ${DATAOUT}/${YYYYMMDDHHi}/Model/logs/model.bash.o.${JOBID} \
+     2> ${DATAOUT}/${YYYYMMDDHHi}/Model/logs/model.bash.e.${JOBID}
+
 echo -e  "${GREEN}==>${NC} Submitting MONAN atmosphere model and waiting for finish before exit... \n"
 echo -e  "${GREEN}==>${NC} Executing model.bash...\n"
 cd ${DIRRUN}

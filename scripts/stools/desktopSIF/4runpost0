@@ -1,5 +1,10 @@
 #!/bin/bash
 
+JOBID=$(date +"%Y%m%d%H%M%S")
+
+exec  > ${DATAOUT}/${YYYYMMDDHHi}/Post/logs/PostAtmos_node.${node}.o.${JOBID} \
+     2> ${DATAOUT}/${YYYYMMDDHHi}/Post/logs/PostAtmos_node.${node}.e.${JOBID}
+
 echo -e "${GREEN}==>${NC} Executing PostAtmos_node.${node}.sh...\n"
 cd ${DIRRUN}
 
