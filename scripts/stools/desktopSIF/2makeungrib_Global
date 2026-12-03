@@ -15,7 +15,9 @@ cd ${DIRRUN}
 
 . ${SCRIPTS}/setenv.bash
 
-ldd ungrib.exe
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
+   ldd \$(which ungrib.exe)
+'
 
 rm -f GRIBFILE.* namelist.wps
 
