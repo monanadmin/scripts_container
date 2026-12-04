@@ -25,10 +25,19 @@ ulimit -v unlimited
 
 cd ${DIRRUN}
 
+echo "-- PBS_JOBID: \$PBS_JOBID"
+
 
 date
+beg_secs=\`date +"%s"\`
+
 time mpirun --ppn ${STATIC_ncpn} -np ${STATIC_ncores} --depth=${STATIC_nthreads} --cpu-bind depth ./\${executable}
+
 date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS time taken by run in seconds is " \$wallsecs
 
 
 grep "Finished running" log.init_atmosphere.0000.out >& /dev/null

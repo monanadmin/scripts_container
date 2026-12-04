@@ -1,5 +1,4 @@
-#!/bin/bash                                                                                                                                                                                                                    
-umask 022
+#!/bin/bash
 
 cat << EOF0 > ${DIRRUN}/lbcs.bash 
 #!/bin/bash

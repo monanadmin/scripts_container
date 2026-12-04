@@ -70,7 +70,7 @@ if [ -s "${EXECS}/init_atmosphere_model" ] && [ -e "${EXECS}/atmosphere_model" ]
     echo
 else
     echo -e "${RED}==>${NC} !!! An error occurred during build. Check output"
-    exit -1
+    exit 1
 fi
 
 EOF

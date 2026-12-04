@@ -1,5 +1,4 @@
 #!/bin/bash 
-umask 022
 
 #-----------------------------------------------------------------------------#
 # !SCRIPT: pre_processing
@@ -236,6 +235,22 @@ fi
 if [[ ${EXP} == "GFS" || ${EXP} == "ERA" ]]; then
    echo -e  "\n${GREEN}==>${NC} Submitting Init Atmosphere for real case...\n"
    time ./make_initatmos.bash ${EXP} ${RES} ${YYYYMMDDHHi} ${FCST} || exit 1
+else
+   echo -e  "\n${RED}==>${NC} ***** ATTENTION *****\n"
+   echo -e  "${RED}==>${NC} Init Atmosphere phase fails! Please select EXP=GFS or EXP=ERA.\n"
+   echo -e  "${RED}==>${NC} Exiting script. \n"
+   exit 1
+fi
+#----------------------------------------------------------------------------------------------------
+
+
+# Init SST phase: -----------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------------------------
+if [[ ${EXP} == "GFS" || ${EXP} == "ERA" ]]; then
+    if [ "$USE_SST_BCS" = true ]; then
+        echo -e  "${GREEN}==>${NC} Submitting Sea Surface Temperature (SST) boundary conditions (BCs) script...\n"
+        time ./make_sst.bash ${EXP} ${RES} ${YYYYMMDDHHi} ${FCST}
+    fi
 else
    echo -e  "\n${RED}==>${NC} ***** ATTENTION *****\n"
    echo -e  "${RED}==>${NC} Init Atmosphere phase fails! Please select EXP=GFS or EXP=ERA.\n"

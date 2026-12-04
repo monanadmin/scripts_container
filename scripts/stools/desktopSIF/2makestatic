@@ -14,7 +14,7 @@ ulimit -v unlimited
 cd ${DIRRUN}
 
 date
-time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '
    export OMP_NUM_THREADS=${STATIC_nthreads}
    time mpirun --ppn ${STATIC_ncpn} -np ${STATIC_ncores} -bind-to core:${STATIC_nthreads} -map-by core ./\${executable}
 '

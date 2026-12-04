@@ -1,5 +1,4 @@
 #!/bin/bash
-umask 022
 
 cat << EOF0 > ${DIRRUN}/lbcs.bash 
 #!/bin/bash
@@ -27,9 +26,19 @@ ulimit -s unlimited
 cd ${DIRRUN}
 
 echo "-- PBS_JOBID: \$PBS_JOBID"
+
+
+date
+beg_secs=\`date +"%s"\`
+
 time mpirun --ppn ${LBCS_ncpn} -np ${LBCS_ncores} --depth=${LBCS_nthreads} --cpu-bind depth ./\${executable}
 
 date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS time taken by run in seconds is " \$wallsecs
+
 
 mv ${DIRRUN}/log.init_atmosphere.0000.out ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/log.init_atmosphere.0000.${RES}.lbcs.nc.${YYYYMMDDHHi}.out
 mv ${DIRRUN}/namelist.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/namelist.init_atmosphere.lbcs

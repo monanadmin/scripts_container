@@ -25,17 +25,27 @@ ulimit -v unlimited
 
 cd ${DIRRUN}
 
+echo "-- PBS_JOBID: \$PBS_JOBID"
+
 
 export CURRENT_HOST=\$(cat \$PBS_NODEFILE)
 export HOSTFILE=${DIRRUN}/hostfile
 echo "\${CURRENT_HOST}" | sed "s,\..*$,," > \${HOSTFILE}
 
 date
-time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
+beg_secs=\`date +"%s"\`
+
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
    export OMP_NUM_THREADS=${STATIC_nthreads}
    time mpirun --hostfile \${HOSTFILE} --ppn ${STATIC_ncpn} -np ${STATIC_ncores} -bind-to core:${STATIC_nthreads} -map-by core ./\${executable}
 "
+
 date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS time taken by run in seconds is " \$wallsecs
+
 
 grep "Finished running" log.init_atmosphere.0000.out >& /dev/null
 if [ \$? -ne 0 ]; then

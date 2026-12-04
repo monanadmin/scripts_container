@@ -16,7 +16,7 @@ cd ${DIRRUN}
 
 
 date
-time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
    export OMP_NUM_THREADS=${INITATMOS_nthreads}
    time mpirun --ppn ${INITATMOS_ncpn} -np ${INITATMOS_ncores} -bind-to core:${INITATMOS_nthreads} -map-by core ./\${executable}
 "

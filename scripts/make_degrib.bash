@@ -1,5 +1,4 @@
 #!/bin/bash 
-umask 022
 
 # Usage instructions: -------------------------------------------------------------------------------                                                                                                                          
 #----------------------------------------------------------------------------------------------------
@@ -99,10 +98,10 @@ do
   if [ ! -s ${DATAOUT}/${YYYYMMDDHHi}/Pre/${file} ] 
   then
     echo -e  "\n${RED}==>${NC} ***** ATTENTION *****\n"	  
-    echo -e  "${RED}==>${NC} Degrib fails! At least the file ${file} was not generated at ${DATAIN}/${YYYYMMDDHHi}. \n"
+    echo -e  "${RED}==>${NC} Degrib fails! At least the file ${file} was not generated at ${DATAIN}/${YYYYMMDDHHi}/Pre/. \n"
     echo -e  "${RED}==>${NC} Check logs at ${DATAOUT}/logs/degrib.* .\n"
     echo -e  "${RED}==>${NC} Exiting script. \n"
-    exit -1
+    exit 1
   fi
 done
 #----------------------------------------------------------------------------------------------------

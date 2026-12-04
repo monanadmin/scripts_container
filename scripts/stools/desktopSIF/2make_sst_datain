@@ -1,0 +1,18 @@
+#!/bin/bash                                                                                                                                                                                                                  
+
+SST_START=${YYYYMMDDHHi:0:8}
+DATASERVER="https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/CIs/sst"
+for ((d=0; d<=FCST/24; d++)); do
+   SST_DATE=$(date -u -d "${SST_START} +${d} days" +%Y%m%d)00
+   SST_FILE="SST:${SST_DATE:0:4}-${SST_DATE:4:2}-${SST_DATE:6:2}_00"
+   echo "Temporarily copying SST BCs data: ${SST_FILE}"
+   URL_SST="${DATASERVER}/${SST_FILE}"
+   if wget "${URL_SST}" -O "${DIRRUN}/${SST_FILE}"; then
+      echo -e  "\n${GREEN}==>${NC} Download OK! ${URL_SST}\n"
+   else
+      echo -e  "\n${RED}==>${NC} ***** ATTENTION *****\n"
+      echo -e  "${RED}==>${NC} [${0}] File ${SST_FILE} is outside the requested forecast interval. \n"
+      exit 1
+   fi
+done
+

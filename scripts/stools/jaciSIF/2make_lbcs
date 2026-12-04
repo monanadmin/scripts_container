@@ -28,16 +28,25 @@ cd ${DIRRUN}
 
 echo "-- PBS_JOBID: \$PBS_JOBID"
 
+
 export CURRENT_HOST=\$(cat \$PBS_NODEFILE)
 export HOSTFILE=${DIRRUN}/hostfile
 echo "\${CURRENT_HOST}" | sed "s,\..*$,," > \${HOSTFILE}
 
 date
-time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
+beg_secs=\`date +"%s"\`
+
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
    export OMP_NUM_THREADS=${LBCS_nthreads}
    time mpirun --hostfile \${HOSTFILE} --ppn ${LBCS_ncpn} -np ${LBCS_ncores} -bind-to core:${LBCS_nthreads} -map-by core ./\${executable}
 "
+
 date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS time taken by run in seconds is " \$wallsecs
+
 
 mv ${DIRRUN}/log.init_atmosphere.0000.out ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/log.init_atmosphere.0000.${RES}.lbcs.nc.${YYYYMMDDHHi}.out
 mv ${DIRRUN}/namelist.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/namelist.init_atmosphere.lbcs

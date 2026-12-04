@@ -1,15 +1,22 @@
 #!/bin/bash
+umask 022
 
 # Select the target machine: ------------------------------------------------------------------------
 #----------------------------------------------------------------------------------------------------
-export MACHINE="jaciSIF"   # < egeon | egeonSIF | jaci | jaciSIF | pomerodeSIF | desktopSIF | sdumontSIF | sdumont2SIF >
+export MACHINE="desktopSIF"   # < egeon | egeonSIF | jaci | jaciSIF | pomerodeSIF | desktopSIF | sdumontSIF | sdumont2SIF >
 #----------------------------------------------------------------------------------------------------
 
 
 # Select the simulation mode: -----------------------------------------------------------------------
 #----------------------------------------------------------------------------------------------------
-export MODERUN=R     # R=Regional simulation and G=Global simulation.
+export MODERUN=G     # R=Regional simulation and G=Global simulation.
 export LBCINT=10800  # Interval (seconds) for updating lateral boundary conditions (when regional mode).
+#----------------------------------------------------------------------------------------------------
+
+
+# Use Sea Surface Temperature (SST) boundary conditions (BCs): --------------------------------------
+#----------------------------------------------------------------------------------------------------
+export USE_SST_BCS=false    # true | false
 #----------------------------------------------------------------------------------------------------
 
 

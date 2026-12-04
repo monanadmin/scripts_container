@@ -36,7 +36,7 @@ function checkout_system() {
       git clone ${github_link} ${source_dir}
       if [ ! -d "${source_dir}" ]; then
           echo -e "${RED}==>${NC} An error occurred while cloning your fork. Possible causes:  wrong URL, user or password.\n"
-          exit -1
+          exit 1
       fi
   fi
 
@@ -47,7 +47,7 @@ function checkout_system() {
   else
       echo -e "${RED}==>${NC} Failed to check out branch: ${BLUE}${tag_or_branch_name}"
       echo -e "${RED}==>${NC} Please check if you have this branch. Exiting ..."
-      exit -1
+      exit 1
   fi
   git log | head -1
 }

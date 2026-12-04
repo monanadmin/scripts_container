@@ -25,11 +25,11 @@ ulimit -s unlimited
 
 cd ${DIRRUN}
 
+echo "-- PBS_JOBID: \$PBS_JOBID"
+
+
 date
 beg_secs=\`date +"%s"\`
-
-#echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
-echo "-- PBS_JOBID: \$PBS_JOBID"
 
 time mpirun --ppn ${MODEL_ncpn} -np ${MODEL_ncores} --depth=${MODEL_nthreads} --cpu-bind depth ./\${executable}
 
@@ -38,6 +38,7 @@ end_secs=\`date +"%s"\`
 
 let wallsecs=\$end_secs-\$beg_secs
 echo "MONAN time taken by run in seconds is " \$wallsecs
+
 
 #
 # move dataout, clean up and remove files/links

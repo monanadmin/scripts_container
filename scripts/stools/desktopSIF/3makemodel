@@ -18,7 +18,7 @@ chmod 775 *
 date
 beg_secs=\`date +"%s"\`
 
-time singularity --quiet exec --bind ${SCRIPTS}/.. ${SINGULARITY} bash -c "
+singularity --quiet exec --bind ${SCRIPTS}/.. ${SINGULARITY} bash -c "
    export OMP_NUM_THREADS=${MODEL_nthreads}
    time mpirun --ppn ${MODEL_ncpn} -np ${MODEL_ncores} -bind-to core:${MODEL_nthreads} -map-by core ./\${executable}
 "

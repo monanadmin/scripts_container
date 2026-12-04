@@ -1,5 +1,4 @@
 #!/bin/bash 
-umask 022
 
 #-----------------------------------------------------------------------------#
 # !SCRIPT: run_model
@@ -261,6 +260,22 @@ cp -f ${SCRIPTS}/namelists/stream_list.atmosphere.output ${DIRRUN}
 cp -f ${SCRIPTS}/namelists/stream_list.atmosphere.diagnostics${VARTABLE} ${DIRRUN}/stream_list.atmosphere.diagnostics
 cp -f ${SCRIPTS}/namelists/stream_list.atmosphere.surface ${DIRRUN}
 #cp -f ${SCRIPTS}/setenv.bash ${DIRRUN}
+
+if [ "$USE_SST_BCS" = true ]; then
+    files_needed=("${DATAOUT}/${YYYYMMDDHHi}/Pre/x1.${RES}.sfc_update.nc")
+    for file in "${files_needed[@]}"
+    do
+        if [ ! -s "${file}" ]
+        then
+            echo -e  "\n${RED}==>${NC} ***** ATTENTION *****\n"
+            echo -e  "${RED}==>${NC} [${0}] At least the file ${file} was not generated. \n"
+            exit -1
+        fi
+    done
+    cp -f ${DATAOUT}/${YYYYMMDDHHi}/Pre/x1.${RES}.sfc_update.nc ${DIRRUN}
+    sed -i "s,config_sst_update = .*,config_sst_update = true," ${DIRRUN}/namelist.atmosphere
+    sed -i '/name="surface"/,/\/>/ s/input_interval="none"/input_interval="86400"/' ${DIRRUN}/streams.atmosphere
+fi
 
 chmod 755 ${DIRRUN}
 rm -f ${DIRRUN}/model.bash 

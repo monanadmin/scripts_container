@@ -1,0 +1,38 @@
+#!/bin/bash
+
+cat << EOF0 > ${DIRRUN}/sst.bash 
+#!/bin/bash
+
+export executable=init_atmosphere_model
+
+ulimit -c unlimited
+ulimit -v unlimited
+ulimit -s unlimited
+
+
+. ${SCRIPTS}/setenv.bash
+
+cd ${DIRRUN}
+
+
+date
+beg_secs=\`date +"%s"\`
+
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
+   export OMP_NUM_THREADS=${INITATMOS_nthreads}
+   time mpirun --ppn ${INITATMOS_ncpn} -np ${INITATMOS_ncores} -bind-to core:${LBCS_nthreads} -map-by core ./\${executable}
+"
+
+date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS (SST) time taken by run in seconds is " \$wallsecs
+
+
+mv ${DIRRUN}/log.init_atmosphere.0000.out ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/log.init_atmosphere-sst.0000.x1.${RES}.init.nc.${YYYYMMDDHHi}.out
+mv ${DIRRUN}/namelist.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/namelist.init_atmosphere-sst
+mv ${DIRRUN}/streams.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/streams.init_atmosphere-sst
+mv ${DIRRUN}/x1.${RES}.sfc_update.nc ${DATAOUT}/${YYYYMMDDHHi}/Pre
+
+EOF0

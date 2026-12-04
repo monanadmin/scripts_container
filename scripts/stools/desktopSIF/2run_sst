@@ -1,0 +1,12 @@
+#!/bin/bash
+
+JOBID=$(date +"%Y%m%d%H%M%S")
+
+exec  > ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/sst.bash.o.${JOBID} \
+     2> ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/sst.bash.e.${JOBID}
+
+echo -e  "${GREEN}==>${NC} Executing sst.bash...\n"
+cd ${DIRRUN}
+
+${DIRRUN}/sst.bash
+

@@ -1,5 +1,4 @@
 #!/bin/bash
-umask 022
 
 cat << EOF0 > ${DIRRUN}/lbcs.bash 
 #!/bin/bash
@@ -16,7 +15,7 @@ cd ${DIRRUN}
 
 
 date
-time singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
    export OMP_NUM_THREADS=${LBCS_nthreads}
    time mpirun --ppn ${LBCS_ncpn} -np ${LBCS_ncores} -bind-to core:${LBCS_nthreads} -map-by core ./\${executable}
 "

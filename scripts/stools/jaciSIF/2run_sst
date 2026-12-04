@@ -1,0 +1,11 @@
+#!/bin/bash
+
+echo -e  "\n${GREEN}==>${NC} qsub sst.bash...\n"
+cd ${DIRRUN}
+
+JOBID=$(qsub -W block=true ${DIRRUN}/sst.bash)
+JOBID=${JOBID%%.*}
+
+mv ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/sst.bash.o ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/sst.bash.o.${JOBID}
+mv ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/sst.bash.e ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/sst.bash.e.${JOBID}
+
