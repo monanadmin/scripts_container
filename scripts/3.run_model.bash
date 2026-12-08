@@ -117,12 +117,14 @@ elif [[ "$RES" == "65536002" ]]; then  #3Km
    CONFIG_DT=18.0
 
 # REGIONAL mesh
-elif [[ "$RES" == "30km_LAC_REG" ]]; then #30 km (AMS + Caribe)
+elif [[ "$RES" == "30km_LAC_REG" ]]; then #30 Km (AMS + Caribe)
    CONFIG_DT=180.0
-elif [[ "$RES" == "10km_LAC_REG" ]]; then #10 km (AMS + Caribe)
+elif [[ "$RES" == "10km_LAC_REG" ]]; then #10 Km (AMS + Caribe)
    CONFIG_DT=60.0
-elif [[ "$RES" == "05km_LAC_REG" ]]; then #5 km (AMS + Caribe)
+elif [[ "$RES" == "05km_LAC_REG" ]]; then #5 Km (AMS + Caribe)
    CONFIG_DT=30.0
+elif [[ "$RES" == 15km_*_REG ]]; then     #All 15 Km meshes
+   CONFIG_DT=90.0
 else
 
     # Calculating CONFIG_DT for personalized mesh.

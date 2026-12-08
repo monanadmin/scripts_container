@@ -17,12 +17,6 @@
 #-----------------------------------------------------------------------------#
 
 
-# Fixed parameters: ---------------------------------------------------------------------------------
-#----------------------------------------------------------------------------------------------------
-github_link_CONVERT_MPAS="https://github.com/monanadmin/convert_mpas.git"
-#----------------------------------------------------------------------------------------------------
-
-
 # Functions: ----------------------------------------------------------------------------------------
 #----------------------------------------------------------------------------------------------------
 function checkout_system() {
@@ -91,12 +85,13 @@ echo -e "\033[1;32m==>\033[0m Moduling environment for MONAN model...\n"
 
 # Input variables: ----------------------------------------------------------------------------------
 #----------------------------------------------------------------------------------------------------
-github_link_MONAN=${1};   #github_link=https://github.com/monanadmin/MONAN-Model.git
-tag_or_branch_name_MONAN=${2}
+github_link_MONAN=${1};              # github_link=https://github.com/monanadmin/MONAN-Model.git
+tag_or_branch_name_MONAN=${2}        # 2.0.0-rc
 tag_or_branch_name_MONAN=${tag_or_branch_name_MONAN:="release/1.3.1-rc"}
 echo "MONAN branch name in use: ${tag_or_branch_name_MONAN}"
 
-tag_or_branch_name_CONVERT_MPAS=${3}
+github_link_CONVERT_MPAS=${3}        # https://github.com/monanadmin/convert_mpas.git
+tag_or_branch_name_CONVERT_MPAS=${4} # 1.2.0
 tag_or_branch_name_CONVERT_MPAS=${tag_or_branch_name_CONVERT_MPAS:="1.1.0"}
 echo "convert_mpas branch name in use: ${tag_or_branch_name_CONVERT_MPAS}"
 #----------------------------------------------------------------------------------------------------
