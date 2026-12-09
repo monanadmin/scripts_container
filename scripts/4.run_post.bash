@@ -188,16 +188,24 @@ else
    # Define convert_mpas target domain automatically from the grid file
    echo -e "Calculating convert_mpas target domain of personalized mesh...\n"
    GRIDFILE="${DATAIN}/fixed/x1.${RES}.grid.nc"
-   MESH_RES_RAD=$(ncdump -v nominalMinDc "${GRIDFILE}" 2>/dev/null | awk '/nominalMinDc =/ {print $3; exit}')
+   MESH_RES_RAD=$(source "${STOOLS}/cmd-ncdump")
    MESH_RES_KM=$(awk -v res="${MESH_RES_RAD}" 'BEGIN {printf "%.0f", res * 6371.0}')
    # Domain margin ("gordura")
    DOMAIN_MARGIN=2
    GRID_SPACING=$(awk -v res="${MESH_RES_KM}" 'BEGIN {printf "%.1f", res / 100.0}')
    # Get minimum and maximum cell-center coordinates
-   LAT_MIN_RAD=$(cdo -s infon -selname,latCell "${GRIDFILE}" 2>/dev/null | awk '/latCell/ {print $9; exit}')
-   LAT_MAX_RAD=$(cdo -s infon -selname,latCell "${GRIDFILE}" 2>/dev/null | awk '/latCell/ {print $11; exit}')
-   LON_MIN_RAD=$(cdo -s infon -selname,lonCell "${GRIDFILE}" 2>/dev/null | awk '/lonCell/ {print $9; exit}')
-   LON_MAX_RAD=$(cdo -s infon -selname,lonCell "${GRIDFILE}" 2>/dev/null | awk '/lonCell/ {print $11; exit}')
+   #LAT_MIN_RAD=$(cdo -s infon -selname,latCell "${GRIDFILE}" 2>/dev/null | awk '/latCell/ {print $9; exit}')
+   #LAT_MAX_RAD=$(cdo -s infon -selname,latCell "${GRIDFILE}" 2>/dev/null | awk '/latCell/ {print $11; exit}')
+   #LON_MIN_RAD=$(cdo -s infon -selname,lonCell "${GRIDFILE}" 2>/dev/null | awk '/lonCell/ {print $9; exit}')
+   #LON_MAX_RAD=$(cdo -s infon -selname,lonCell "${GRIDFILE}" 2>/dev/null | awk '/lonCell/ {print $11; exit}')
+   cdo_op="cdo1"
+   LAT_MIN_RAD=$(source "${STOOLS}/cmd-cdo")
+   cdo_op="cdo2"
+   LAT_MAX_RAD=$(source "${STOOLS}/cmd-cdo")
+   cdo_op="cdo3"
+   LON_MIN_RAD=$(source "${STOOLS}/cmd-cdo")
+   cdo_op="cdo4"
+   LON_MAX_RAD=$(source "${STOOLS}/cmd-cdo")
    # Convert radians to degrees
    RAD2DEG=57.29577951308232
    LAT_MIN=$(awk -v x="${LAT_MIN_RAD}" -v c="${RAD2DEG}" 'BEGIN {printf "%.1f", x*c}')

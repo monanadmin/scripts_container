@@ -130,6 +130,7 @@ else
     # Calculating CONFIG_DT for personalized mesh.
     echo -e "Calculating CONFIG_DT for personalized mesh... \n"
     export RES=${RES}
+    GRIDFILE=${DATAIN}/fixed/x1.${RES}.grid.nc
     MESH_RES_RAD=$(source "${STOOLS}/cmd-ncdump")
     MESH_RES_KM=$(awk -v res="${MESH_RES_RAD}" 'BEGIN {printf "%.0f", res * 6371.0}')
     CONFIG_DT_CALC=$((MESH_RES_KM * 6))

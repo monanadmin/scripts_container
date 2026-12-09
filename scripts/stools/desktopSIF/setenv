@@ -11,7 +11,7 @@ export SINGULARITY=${SIF_PATH}/monan.sif
 # Put your directories:
 export DIR_SCRIPTS=$(dirname $(dirname $(pwd)))
 export DIR_DADOS=$(dirname $(dirname $(pwd)))
-export MONANDIR=/p/projetos/monan_adm/marcelo.paiva/i1042_regional/scripts_container/sources/MONAN-Model_1.4.4
+export MONANDIR=/home/paiva/workshop_chile/scripts_container/sources/MONAN-Model_1.4.4
 
 # Datain path
 

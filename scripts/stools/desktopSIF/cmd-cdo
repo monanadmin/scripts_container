@@ -1,0 +1,10 @@
+#!/bin/bash
+
+singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c "
+   case '${cdo_op}' in
+      cdo1) cdo -s infon -selname,latCell '${GRIDFILE}' 2>/dev/null | awk '/latCell/ {print \$9; exit}' ;;
+      cdo2) cdo -s infon -selname,latCell '${GRIDFILE}' 2>/dev/null | awk '/latCell/ {print \$11; exit}' ;;
+      cdo3) cdo -s infon -selname,lonCell '${GRIDFILE}' 2>/dev/null | awk '/lonCell/ {print \$9; exit}' ;;
+      cdo4) cdo -s infon -selname,lonCell '${GRIDFILE}' 2>/dev/null | awk '/lonCell/ {print \$11; exit}' ;;
+   esac
+"
