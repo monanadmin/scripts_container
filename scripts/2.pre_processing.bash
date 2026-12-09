@@ -81,9 +81,13 @@ git log | head -1
 
 # Prepare datain/{fixed,WPS_GEOG}: ------------------------------------------------------------------
 #----------------------------------------------------------------------------------------------------
-echo -e  "${GREEN}==>${NC} copying and linking fixed input data... \n"
-mkdir -p ${DATAIN}
-source ${STOOLS}/2datain
+if [[ ! -d "${DATAIN}/fixed" || ! -d "${DATAIN}/WPS_GEOG" ]]; then
+   echo -e "${GREEN}==>${NC} copying and linking fixed input data... \n"
+   mkdir -p "${DATAIN}"
+   source "${STOOLS}/2datain"
+else
+   echo -e "${GREEN}==>${NC} datain/{fixed,WPS_GEOG} already exist. Skipping preparation.\n"
+fi
 #----------------------------------------------------------------------------------------------------
 
 
