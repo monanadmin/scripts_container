@@ -1,0 +1,71 @@
+#!/bin/bash 
+
+cat << EOF0 > ${DIRRUN}/degrib_${EXP}.bash 
+#!/bin/bash
+#!/bin/bash
+#SBATCH --job-name=${DEGRIB_jobname}
+#SBATCH --nodes=${DEGRIB_nnodes}
+#SBATCH --ntasks=${DEGRIB_ncores}
+#SBATCH --tasks-per-node=${DEGRIB_ncpn}
+#SBATCH --partition=${DEGRIB_QUEUE}
+#SBATCH --time=${DEGRIB_walltime}
+#SBATCH --output=${DATAOUT}/logs/static.bash.o%j    # File name for standard output
+#SBATCH --error=${DATAOUT}/logs/static.bash.e%j     # File name for standard error output
+#SBATCH --exclusive
+
+
+ulimit -s unlimited
+ulimit -c unlimited
+ulimit -v unlimited
+
+export PMIX_MCA_gds=hash
+
+export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${HOME}/local/lib64
+
+cd ${DIRRUN}
+
+. ${SCRIPTS}/setenv.bash
+
+echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
+
+ldd ungrib.exe
+
+rm -f GRIBFILE.* namelist.wps
+
+sed -e "s,#LABELI#,${start_date},g;s,#LABELF#,${final_date},g;s,#LBCINT#,${LBCINT},g;s,#PREFIX#,${EXP},g" \
+       ${DIRRUN}/namelist.wps.TEMPLATE > ${DIRRUN}/namelist.wps
+
+[[ ${EXP} == "GFS" ]] && ./link_grib.csh "${DATAIN}/${YYYYMMDDHHi}/gfs.*.grib2"
+[[ ${EXP} == "ERA" ]] && ./link_grib.csh "${DATAIN}/${YYYYMMDDHHi}/era5.*.grib"
+
+chmod 755 *
+echo ""
+date
+echo "submetendo jobs ungrib"
+
+time mpirun -np 1 ./ungrib.exe
+
+date
+
+grep "Successful completion of program ungrib.exe" ${DIRRUN}/ungrib.log >& /dev/null
+
+if [ \$? -ne 0 ]; then
+   echo "  BUMMER: Ungrib generation failed for some yet unknown reason."
+   echo " "
+   tail -10 ${DIRRUN}/ungrib.log
+   echo " "
+   exit 21
+fi
+
+#
+# clean up and remove links
+#
+   mv ungrib.log ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/ungrib.${start_date}.log
+   mv namelist.wps ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/namelist.${start_date}.wps
+   mv ${EXP}* ${DATAOUT}/${YYYYMMDDHHi}/Pre
+   rm -fr ${DATAIN}/${YYYYMMDDHHi}
+
+echo "End of degrib Job"
+
+
+EOF0

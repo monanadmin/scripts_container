@@ -1,0 +1,47 @@
+#!/bin/bash
+
+cat << EOF0 > ${DIRRUN}/sst.bash 
+#!/bin/bash
+#SBATCH --job-name=${INITATMOS_jobname}
+#SBATCH --nodes=${INITATMOS_nnodes}
+#SBATCH --ntasks=${INITATMOS_ncores}
+#SBATCH --tasks-per-node=${INITATMOS_ncpn}
+#SBATCH --partition=${INITATMOS_QUEUE}
+#SBATCH --time=${INITATMOS_walltime}
+#SBATCH --output=${DATAOUT}/logs/static.bash.o%j    # File name for standard output
+#SBATCH --error=${DATAOUT}/logs/static.bash.e%j     # File name for standard error output
+#SBATCH --exclusive
+
+
+export executable=init_atmosphere_model
+
+ulimit -c unlimited
+ulimit -v unlimited
+ulimit -s unlimited
+
+
+. ${SCRIPTS}/setenv.bash
+
+cd ${DIRRUN}
+
+echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
+
+
+date
+beg_secs=\`date +"%s"\`
+
+time mpirun -np \${SLURM_NTASKS} ./\${executable}
+
+date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS (SST) time taken by run in seconds is " \$wallsecs
+
+
+mv ${DIRRUN}/log.init_atmosphere.0000.out ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/log.init_atmosphere-sst.0000.x1.${RES}.init.nc.${YYYYMMDDHHi}.out
+mv ${DIRRUN}/namelist.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/namelist.init_atmosphere-sst
+mv ${DIRRUN}/streams.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/streams.init_atmosphere-sst
+mv ${DIRRUN}/x1.${RES}.sfc_update.nc ${DATAOUT}/${YYYYMMDDHHi}/Pre
+
+EOF0

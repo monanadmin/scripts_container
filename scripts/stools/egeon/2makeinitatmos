@@ -23,11 +23,19 @@ ulimit -s unlimited
 
 cd ${DIRRUN}
 
+echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
 
 
 date
+beg_secs=\`date +"%s"\`
+
 time mpirun -np \${SLURM_NTASKS} ./\${executable}
+
 date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS (init) time taken by run in seconds is " \$wallsecs
 
 
 mv ${DIRRUN}/log.init_atmosphere.0000.out ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/log.init_atmosphere.0000.x1.${RES}.init.nc.${YYYYMMDDHHi}.out

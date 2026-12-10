@@ -2,17 +2,15 @@
 
 cat << EOF0 > ${DIRRUN}/lbcs.bash 
 #!/bin/bash
-
-####PBS -l select=<N_nos>:ncpus=<CPUs_por_no>:mpiprocs=<MPI_por_no>:ompthreads=<OMP_por_no>
-
-#PBS -N ${LBCS_jobname}
-#PBS -q ${LBCS_QUEUE}
-#PBS -l select=${LBCS_nnodes}:ncpus=${LBCS_ncpus}:mpiprocs=${LBCS_ncpn}:ompthreads=${LBCS_nthreads}
-#PBS -l walltime=${LBCS_walltime}
-#PBS -o ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/lbcs.o
-#PBS -e ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/lbcs.e
-#PBS -l place=scatter:excl
-#PBS -V
+#SBATCH --job-name=${LBCS_jobname}
+#SBATCH --nodes=${LBCS_nnodes}
+#SBATCH --ntasks=${LBCS_ncores}
+#SBATCH --tasks-per-node=${LBCS_ncpn}
+#SBATCH --partition=${LBCS_QUEUE}
+#SBATCH --time=${LBCS_walltime}
+#SBATCH --output=${DATAOUT}/logs/static.bash.o%j    # File name for standard output
+#SBATCH --error=${DATAOUT}/logs/static.bash.e%j     # File name for standard error output
+#SBATCH --exclusive
 
 
 export executable=init_atmosphere_model
@@ -26,9 +24,19 @@ ulimit -s unlimited
 cd ${DIRRUN}
 
 echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
-time mpirun -np ${LBCS_ncores} ./\${executable}
+
 
 date
+beg_secs=\`date +"%s"\`
+
+time mpirun -np \${SLURM_NTASKS} ./\${executable}
+
+date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS (LBCS) time taken by run in seconds is " \$wallsecs
+
 
 mv ${DIRRUN}/log.init_atmosphere.0000.out ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/log.init_atmosphere.0000.${RES}.lbcs.nc.${YYYYMMDDHHi}.out
 mv ${DIRRUN}/namelist.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/namelist.init_atmosphere.lbcs
@@ -36,3 +44,5 @@ mv ${DIRRUN}/streams.init_atmosphere ${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/streams.
 mv ${DIRRUN}/x1.${RES}.init.nc ${DATAOUT}/${YYYYMMDDHHi}/Pre
 mv ${DIRRUN}/lbc*.nc ${DATAOUT}/${YYYYMMDDHHi}/Pre
 
+
+EOF0

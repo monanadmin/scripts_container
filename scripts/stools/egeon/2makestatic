@@ -11,7 +11,6 @@ cat << EOF0 > ${DIRRUN}/static.bash
 #SBATCH --output=${DATAOUT}/logs/static.bash.o%j    # File name for standard output
 #SBATCH --error=${DATAOUT}/logs/static.bash.e%j     # File name for standard error output
 #SBATCH --exclusive
-##SBATCH --mem=500000
 
 
 export executable=init_atmosphere_model
@@ -24,9 +23,20 @@ ulimit -v unlimited
 
 cd ${DIRRUN}
 
+echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
+
+
 date
+beg_secs=\`date +"%s"\`
+
 time mpirun -np \${SLURM_NTASKS} ./\${executable}
+
 date
+end_secs=\`date +"%s"\`
+
+let wallsecs=\$end_secs-\$beg_secs
+echo "INITATMOS (static) time taken by run in seconds is " \$wallsecs
+
 
 grep "Finished running" log.init_atmosphere.0000.out >& /dev/null
 if [ \$? -ne 0 ]; then
