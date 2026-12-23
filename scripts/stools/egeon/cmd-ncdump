@@ -1,0 +1,3 @@
+#!/bin/bash
+
+ncdump -v nominalMinDc ${GRIDFILE} | awk -F'[ =;]+' '/nominalMinDc =/ {print \$3}'

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+echo -e  "\n${GREEN}==>${NC} sbatch sst.bash...\n"
+cd ${DIRRUN}
+
+sbatch --wait ${DIRRUN}/sst.bash
+

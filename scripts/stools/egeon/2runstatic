@@ -4,3 +4,4 @@ echo -e  "\n${GREEN}==>${NC} sbatch static.bash...\n"
 cd ${DIRRUN}
 
 sbatch --wait ${DIRRUN}/static.bash
+

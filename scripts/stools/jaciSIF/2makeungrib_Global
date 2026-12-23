@@ -27,7 +27,6 @@ cd ${DIRRUN}
 
 . ${SCRIPTS}/setenv.bash
 
-#echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
 echo "-- PBS_JOBID: \$PBS_JOBID"
 
 singularity --quiet exec --bind ${SCRIPTS}/.. --bind /home ${SINGULARITY} bash -c '

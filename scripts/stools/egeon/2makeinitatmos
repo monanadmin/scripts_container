@@ -10,7 +10,7 @@ cat << EOF0 > ${DIRRUN}/initatmos.bash
 #SBATCH --output=${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/initatmos.bash.o%j    # File name for standard output
 #SBATCH --error=${DATAOUT}/${YYYYMMDDHHi}/Pre/logs/initatmos.bash.e%j     # File name for standard error output
 #SBATCH --exclusive
-##SBATCH --mem=500000
+
 
 export executable=init_atmosphere_model
 

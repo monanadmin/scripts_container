@@ -18,7 +18,6 @@ cat > ${DIRRUN}/PostAtmos_node.${node}.sh <<EOSH
 cd ${DIRRUN}
 . ${SCRIPTS}/setenv.bash
 
-#echo "-- SLURM_JOB_ID: \$SLURM_JOB_ID"
 echo "-- PBS_JOBID: \$PBS_JOBID"
 
 chmod 755 ${DIRRUN}/*
