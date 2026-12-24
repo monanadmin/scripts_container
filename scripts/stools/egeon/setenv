@@ -114,14 +114,18 @@ export OMPI_MCA_btl_openib_if_include="mlx5_0:1"
 export PMIX_MCA_gds=hash
 export MPI_PARAMS="-iface ib0 -bind-to core -map-by core"
 
+# Data paths:
+export OPERDIR=/oper/dados/ioper/tempo
+#export OPERDIRLGFS=/p/projetos/ioper/data/external/gfs_0p25
+export DIRDADOS=/mnt/beegfs/monan/dados/MONAN_unified/
+export GCCCIS=/pesq/share/monan/CONTAINER_DATA/CIs
+
 # Libraries paths:
 export NETCDF=/mnt/beegfs/monan/libs_openmpi/netcdf
 export PNETCDF=/mnt/beegfs/monan/libs_openmpi/PnetCDF
 export PIO=
 export NETCDFDIR=${NETCDF}
 export PNETCDFDIR=${PNETCDF}
-export DIRDADOS=/mnt/beegfs/monan/dados/MONAN_v1.4.x
-export OPERDIR=/oper/dados/ioper/tempo
 
 # Colors:
 export GREEN='\033[1;32m'  # Green
@@ -142,8 +146,6 @@ how_many_nodes () {
    if [ ${dif} -eq 0 ]; then how_many_nodes_left=0; else how_many_nodes_left=1; fi
    if [ ${how_many_nodes_int} -eq 0 ]; then how_many_nodes_int=1; how_many_nodes_left=0; rest=0; fi
    how_many_nodes=$(echo "${how_many_nodes_int}+${how_many_nodes_left}" | bc )
-   #echo "INT number of nodes needed: \${how_many_nodes_int}  = ${how_many_nodes_int}"
-   #echo "number of nodes left:       \${how_many_nodes_left} = ${how_many_nodes_left}"
    echo "The number of nodes needed: \${how_many_nodes}  = ${how_many_nodes}"
    echo ""
 }
