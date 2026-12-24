@@ -2,7 +2,7 @@
 
 if [ ! -e "${DATAIN}/WPS_GEOG" ]; then
    if [ ! -f "WPS_GEOG.tar.gz" ]; then
-      if wget "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/WPS_GEOG.tar.gz"; then
+      if wget --no-check-certificate "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/WPS_GEOG.tar.gz"; then
          echo "wget OK!"
       else
          echo "wget error!"
@@ -17,7 +17,7 @@ fi
 
 if [ ! -e "${DATAIN}/fixed" ]; then
    if [ ! -f "fixed.tar.gz" ]; then
-      if wget "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/fixed.tar.gz"; then
+      if wget --no-check-certificate "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/fixed.tar.gz"; then
          echo "wget OK!"
       else
          echo "wget error"

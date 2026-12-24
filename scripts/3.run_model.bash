@@ -182,7 +182,7 @@ then
       then
          echo -e "${GREEN}==>${NC} downloading meshes tgz files ... \n"
          cd ${DATAIN}/fixed
-         if wget https://www2.mmm.ucar.edu/projects/mpas/atmosphere_meshes/x1.${RES}.tar.gz
+         if wget --no-check-certificate https://www2.mmm.ucar.edu/projects/mpas/atmosphere_meshes/x1.${RES}.tar.gz
          then
             tar -xzvf x1.${RES}.tar.gz
             rm -fr x1.${RES}.tar.gz

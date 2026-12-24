@@ -64,11 +64,12 @@ then
    echo ""
    echo "Instructions: execute the command below"
    echo ""
-   echo "${0} [G] [M] [C]"
+   echo "${0} [A] [B] [C] [D]"
    echo ""
-   echo "G   :: MONAN GitHub link of your personal fork, eg: https://github.com/MYUSER/MONAN-Model.git"
-   echo "M   :: MONAN tag or branch name of your personal fork. (will be used 'develop' if not informed)" 
-   echo "C   :: Convert_MPAS tag from ${github_link_CONVERT_MPAS} (will be used 'develop' if not informed)"
+   echo "A   :: MONAN GitHub link of your personal fork, eg: https://github.com/MYUSER/MONAN-Model.git"
+   echo "B   :: MONAN tag or branch name of your personal fork. (will be used 'develop' if not informed)" 
+   echo "C   :: Convert_MPAS GitHub link of your personal fork, eg: https://github.com/monanadmin/convert_mpas.git"
+   echo "D   :: Convert_MPAS tag from ${github_link_CONVERT_MPAS} (will be used 'develop' if not informed)"
    echo ""
    exit
 fi
@@ -200,13 +201,13 @@ rm -fr $MONANDIR/src/core_atmosphere/inc $MONANDIR/src/core_init_atmosphere/inc
 #if [[ "${MACHINE}" == *SIF && ! -f "${DIR_SCRIPTS}/monan.sif" ]]; then
 #    if [[ "${MACHINE}" == "pomerodeSIF" ]]; then
 #        echo -e "${GREEN}==>${NC} downloading Pomerode container from dataserver......\n"
-#        wget -O "${DIR_SCRIPTS}/monan.sif" "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/monan-nvhpc25.11_X64.sif"
+#        wget --no-check-certificate -O "${DIR_SCRIPTS}/monan.sif" "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/monan-nvhpc25.11_X64.sif"
 #    elif [[ "${MACHINE}" == "desktopSIF" && ( "$(uname -m)" == "arm64" || "$(uname -m)" == "aarch64" ) ]]; then
 #        echo -e "${GREEN}==>${NC} downloading ARM64 container from dataserver......\n"
-#        wget -O "${DIR_SCRIPTS}/monan.sif" "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/monan-mpich4.3.0_ARM64.sif"
+#        wget --no-check-certificate -O "${DIR_SCRIPTS}/monan.sif" "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/monan-mpich4.3.0_ARM64.sif"
 #    else
 #        echo -e "${GREEN}==>${NC} downloading container from dataserver......\n"
-#        wget -O "${DIR_SCRIPTS}/monan.sif" "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/monan.sif"
+#        wget --no-check-certificate -O "${DIR_SCRIPTS}/monan.sif" "https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/monan.sif"
 #    fi
 #fi
 
