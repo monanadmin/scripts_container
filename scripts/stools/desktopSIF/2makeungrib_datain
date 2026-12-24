@@ -28,7 +28,7 @@ if [[ ${EXP} == "GFS" ]]; then
          hour_fmt=$(printf "%03d" "$hour")
          echo "Temporarily copying GFS data: gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f${hour_fmt}.${YYYYMMDDHHi}.grib2"
          URL_GRIB2="https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/CIs/${EXP}/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f${hour_fmt}.${YYYYMMDDHHi}.grib2"
-	 if wget "${URL_GRIB2}" -O "${DATAIN}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f${hour_fmt}.${YYYYMMDDHHi}.grib2"; then
+	 if wget --no-check-certificate "${URL_GRIB2}" -O "${DATAIN}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f${hour_fmt}.${YYYYMMDDHHi}.grib2"; then
 	    echo -e  "\n${GREEN}==>${NC} Download OK! ${URL_GRIB2}\n"
 	 else
             echo -e "\n${RED}===>${NC} ERROR: Failed to download regional(R) GFS data.\n"
@@ -39,7 +39,7 @@ if [[ ${EXP} == "GFS" ]]; then
       echo -e "Degribbing GFS data for Global mode – only initial conditions.\n"
       URL_GRIB2="https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/CIs/${EXP}/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi}/gfs.t00z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2"
       if [ ! -e "${DATAIN}/${YYYYMMDDHHi}/gfs.t00z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2" ]; then
-         if wget "${URL_GRIB2}" -O "${DATAIN}/${YYYYMMDDHHi}/gfs.t00z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2"; then
+         if wget --no-check-certificate "${URL_GRIB2}" -O "${DATAIN}/${YYYYMMDDHHi}/gfs.t00z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2"; then
 	    echo -e  "\n${GREEN}==>${NC} Download OK! ${URL_GRIB2}\n"
          else
 	    echo -e "\n${RED}===>${NC} ERROR: Failed to download global(G) GFS data.\n"
@@ -82,7 +82,7 @@ elif [[ ${EXP} == "ERA" ]]; then
          GRIB_FILES=("era5.pl.${valid_date}.grib" "era5.sl.${valid_date}.grib")
          for grib_file in "${GRIB_FILES[@]}"; do
             if [ ! -e "${DATAIN}/${YYYYMMDDHHi}/${grib_file}" ]; then
-               if wget "${URL_GRIB}/${grib_file}" -O "${DATAIN}/${YYYYMMDDHHi}/${grib_file}"; then
+               if wget --no-check-certificate "${URL_GRIB}/${grib_file}" -O "${DATAIN}/${YYYYMMDDHHi}/${grib_file}"; then
                   echo -e  "\n${GREEN}==>${NC} Download OK! ${URL_GRIB}/${grib_file}\n"
                else
 		  echo -e "\n${RED}===>${NC} ERROR: Failed to download regional(R) ERA5 data.\n"
@@ -98,7 +98,7 @@ elif [[ ${EXP} == "ERA" ]]; then
       GRIB_FILES=("era5.pl.${YYYYMMDDHHi}.grib" "era5.sl.${YYYYMMDDHHi}.grib")
       for grib_file in "${GRIB_FILES[@]}"; do
          if [ ! -e "${DATAIN}/${YYYYMMDDHHi}/${grib_file}" ]; then
-            if wget "${URL_GRIB}/${grib_file}" -O "${DATAIN}/${YYYYMMDDHHi}/${grib_file}"; then
+            if wget --no-check-certificate "${URL_GRIB}/${grib_file}" -O "${DATAIN}/${YYYYMMDDHHi}/${grib_file}"; then
                echo -e  "\n${GREEN}==>${NC} Download OK! ${URL_GRIB}/${grib_file}\n"
             else
 		    echo -e "\n${RED}===>${NC} ERROR: Failed to download global(G) ERA5 data.\n"

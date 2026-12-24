@@ -67,7 +67,7 @@ then
       mkdir -p ${DATAIN}/fixed
       cd ${DATAIN}/fixed
       URL="https://www2.mmm.ucar.edu/projects/mpas/atmosphere_meshes"
-      if wget "${URL}/x1.${RES}.tar.gz" && [[ -s "x1.${RES}.tar.gz" ]]
+      if wget --no-check-certificate "${URL}/x1.${RES}.tar.gz" && [[ -s "x1.${RES}.tar.gz" ]]
       then
          echo -e "${GREEN}==>${NC} Global mesh files downloaded successfully! \n"
          tar -xzvf x1.${RES}.tar.gz
@@ -86,7 +86,7 @@ then
       URL="https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/CONTAINER_DATA/regional_mesh"
       for REG_MESH_FILE in "x1.${RES}.graph.info" "x1.${RES}.grid.nc"
       do
-         if wget "${URL}/${REG_MESH_FILE}" && [[ -s "${REG_MESH_FILE}" ]]
+         if wget --no-check-certificate "${URL}/${REG_MESH_FILE}" && [[ -s "${REG_MESH_FILE}" ]]
          then
             echo -e "${GREEN}==>${NC} Regional mesh files downloaded successfully! \n"
          else
