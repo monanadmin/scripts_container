@@ -4,8 +4,8 @@ cat << EOF0 > ${DIRRUN}/model.bash
 #!/bin/bash
 #SBATCH --job-name=${MODEL_jobname}
 #SBATCH --nodes=${MODEL_nnodes}
-#SBATCH --ntasks=${MODEL_ncores}
-#SBATCH --tasks-per-node=${MODEL_ncpn}
+#SBATCH --ntasks-per-node=${MODEL_ncpn}
+#SBATCH --cpus-per-task=${MODEL_nthreads}
 #SBATCH --partition=${MODEL_QUEUE}
 #SBATCH --time=${MODEL_walltime}
 #SBATCH --output=${DATAOUT}/${YYYYMMDDHHi}/Model/logs/model.bash.o%j    # File name for standard output

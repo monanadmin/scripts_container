@@ -4,8 +4,8 @@ cat << EOF0 > ${DIRRUN}/degrib_${EXP}.bash
 #!/bin/bash
 #SBATCH --job-name=${DEGRIB_jobname}
 #SBATCH --nodes=${DEGRIB_nnodes}
-#SBATCH --ntasks=${DEGRIB_ncores}
-#SBATCH --tasks-per-node=${DEGRIB_ncpn}
+#SBATCH --ntasks-per-node=${DEGRIB_ncpn}
+#SBATCH --cpus-per-task=${DEGRIB_nthreads}
 #SBATCH --partition=${DEGRIB_QUEUE}
 #SBATCH --time=${DEGRIB_walltime}
 #SBATCH --output=${DATAOUT}/logs/static.bash.o%j    # File name for standard output

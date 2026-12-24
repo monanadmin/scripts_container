@@ -4,8 +4,8 @@ cat << EOF0 > ${DIRRUN}/static.bash
 #!/bin/bash
 #SBATCH --job-name=${STATIC_jobname}
 #SBATCH --nodes=${STATIC_nnodes}
-#SBATCH --ntasks=${STATIC_ncores}
-#SBATCH --tasks-per-node=${STATIC_ncpn}
+#SBATCH --ntasks-per-node=${STATIC_ncpn}
+#SBATCH --cpus-per-task=${STATIC_nthreads}
 #SBATCH --partition=${STATIC_QUEUE}
 #SBATCH --time=${STATIC_walltime}
 #SBATCH --output=${DATAOUT}/logs/static.bash.o%j    # File name for standard output

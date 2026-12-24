@@ -4,8 +4,8 @@ cat << EOF0 > ${DIRRUN}/lbcs.bash
 #!/bin/bash
 #SBATCH --job-name=${LBCS_jobname}
 #SBATCH --nodes=${LBCS_nnodes}
-#SBATCH --ntasks=${LBCS_ncores}
-#SBATCH --tasks-per-node=${LBCS_ncpn}
+#SBATCH --ntasks-per-node=${LBCS_ncpn}
+#SBATCH --cpus-per-task=${LBCS_nthreads}
 #SBATCH --partition=${LBCS_QUEUE}
 #SBATCH --time=${LBCS_walltime}
 #SBATCH --output=${DATAOUT}/logs/static.bash.o%j    # File name for standard output

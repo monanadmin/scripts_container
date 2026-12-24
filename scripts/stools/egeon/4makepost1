@@ -3,7 +3,9 @@
 cat > ${DIRRUN}/PostAtmos_node.${node}.sh <<EOSH
 #!/bin/bash
 #SBATCH --job-name=MO.Pos${node}
-#SBATCH --nodes=1
+#SBATCH --nodes=${POST_nnodes}
+#SBATCH --ntasks-per-node=${POST_ncpn}
+#SBATCH --cpus-per-task=${POST_nthreads}
 #SBATCH --partition=${POST_QUEUE}
 #SBATCH --time=${POST_walltime}
 #SBATCH --output=${DATAOUT}/${YYYYMMDDHHi}/Post/logs/PostAtmos_node.${node}.o%j    # File name for standard output
